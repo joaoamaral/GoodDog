@@ -30,6 +30,7 @@ Every 30 minutes, **Good Dog** trains your posture with three clear commands:
 - **Zero Dependencies:** Pure Swift & AppKit (< 300 lines of code) compiled natively for Apple Silicon (with easy one-command Intel build via `./build.sh`).
 
 ## Installation
+Requires **macOS 13 Ventura or later**.
 
 ### Option 1: Download Prebuilt App
 1. Download `GoodDog.zip` from the [Releases](../../releases) page.
