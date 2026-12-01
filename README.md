@@ -1,0 +1,48 @@
+<p align="center">
+  <img src="logo.svg" width="96" height="96" alt="Good Dog Logo">
+</p>
+
+<h1 align="center">Good Dog (20-8-2)</h1>
+
+<p align="center">
+  <strong>Sit. Stand. Move. Good Dog.</strong><br>
+  A lightweight, native macOS menu bar posture trainer built around the <strong>20-8-2 ergonomic rule</strong>.
+</p>
+
+---
+
+## How It Works
+Every 30 minutes, **Good Dog** trains your posture with three clear commands:
+- **20 minutes — Sit!** (`fa-user`)
+- **8 minutes — Stand!** (`fa-person`)
+- **2 minutes — Move!** (`fa-person-walking`)
+
+## Features
+- **Menu Bar Paw & Live Countdown:** Displays the Good Dog paw logo alongside your current posture icon and remaining time.
+- **Unmissable Floating HUD Alert:** Drops a translucent macOS HUD banner at the top-center of your screen on every transition.
+- **Spoken Commands (TTS):** Speaks `"Sit"`, `"Stand"`, and `"Move"` using your default macOS system voice—no audio files required.
+- **Smart Auto-Pause:** Automatically pauses when your Mac sleeps or locks its screen.
+- **Zero Dependencies:** Pure Swift & AppKit (< 300 lines of code) compiled as a Universal binary (Apple Silicon + Intel).
+
+## Installation
+
+### Option 1: Download Prebuilt App
+1. Download `GoodDog.zip` from the [Releases](../../releases) page.
+2. Unzip and drag `GoodDog.app` into your **Applications** folder.
+3. Because this app is not notarized with an Apple Developer ID, clear the quarantine flag once in Terminal:
+   ```bash
+   xattr -cr /Applications/GoodDog.app
+   ```
+4. Launch **Good Dog** from Applications (optional: add it to **System Settings → General → Login Items**).
+
+### Option 2: Build from Source
+Requires Xcode Command Line Tools (`xcode-select --install`):
+```bash
+git clone https://github.com/YOUR_USERNAME/GoodDog.git
+cd GoodDog
+./build.sh
+cp -r GoodDog.app /Applications/
+```
+
+## License
+MIT
