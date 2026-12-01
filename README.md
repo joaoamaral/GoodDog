@@ -15,6 +15,8 @@
 ---
 
 ## How It Works
+Good Dog follows Dr. Alan Hedge's **20-8-2 rule** (20 minutes sitting, 8 minutes standing, 2 minutes moving/stretching).
+
 Every 30 minutes, **Good Dog** trains your posture with three clear commands:
 - **20 minutes — Sit!** (`fa-user`)
 - **8 minutes — Stand!** (`fa-person`)
