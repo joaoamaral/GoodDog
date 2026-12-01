@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="logo.svg" width="96" height="96" alt="Good Dog Logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo-white.svg">
+    <img src="logo.svg" width="96" height="96" alt="Good Dog Logo">
+  </picture>
 </p>
 
 <h1 align="center">Good Dog (20-8-2)</h1>
