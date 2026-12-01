@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="logo.svg" width="96" height="96" alt="Good Dog Logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo-white.svg">
+    <img src="logo.svg" width="96" height="96" alt="Good Dog Logo">
+  </picture>
 </p>
 
 <h1 align="center">Good Dog (20-8-2)</h1>
@@ -22,7 +25,7 @@ Every 30 minutes, **Good Dog** trains your posture with three clear commands:
 - **Unmissable Floating HUD Alert:** Drops a translucent macOS HUD banner at the top-center of your screen on every transition.
 - **Spoken Commands (TTS):** Speaks `"Sit"`, `"Stand"`, and `"Move"` using your default macOS system voice—no audio files required.
 - **Smart Auto-Pause:** Automatically pauses when your Mac sleeps or locks its screen.
-- **Zero Dependencies:** Pure Swift & AppKit (< 300 lines of code) compiled as a Universal binary (Apple Silicon + Intel).
+- **Zero Dependencies:** Pure Swift & AppKit (< 300 lines of code) compiled natively for Apple Silicon (with easy one-command Intel build via `./build.sh`).
 
 ## Installation
 
@@ -43,6 +46,9 @@ cd GoodDog
 ./build.sh
 cp -r GoodDog.app /Applications/
 ```
+`./build.sh` builds natively for your Mac. To target a specific architecture: `./build.sh intel`, `./build.sh arm`, or `./build.sh universal` (Apple Silicon + Intel).
+
+> The prebuilt `GoodDog.zip` on the Releases page is Apple Silicon (`arm64`) only. Intel Mac users should use Option 2.
 
 ## License
 MIT
