@@ -52,5 +52,7 @@ cp -r GoodDog.app /Applications/
 
 > The prebuilt `GoodDog.zip` on the Releases page is Apple Silicon (`arm64`) only. Intel Mac users should use Option 2.
 
+<p align="center"><em>In loving memory of Violeta and XV.</em> 🐾</p>
+
 ## License
 MIT
