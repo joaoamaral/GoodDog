@@ -38,7 +38,7 @@ Every 30 minutes, **Good Dog** trains your posture with three clear commands:
 ### Option 2: Build from Source
 Requires Xcode Command Line Tools (`xcode-select --install`):
 ```bash
-git clone https://github.com/YOUR_USERNAME/GoodDog.git
+git clone https://github.com/joaoamaral/GoodDog.git
 cd GoodDog
 ./build.sh
 cp -r GoodDog.app /Applications/
