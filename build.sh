@@ -12,7 +12,10 @@ cd "$(dirname "$0")"
 
 APP="GoodDog.app"
 NAME="GoodDog"
-MIN_MACOS="12.0"
+# macOS 13+ avoids libswiftCompatibility56 (needed for the Swift 5.6 runtime in
+# macOS 12), which newer Command Line Tools ship for arm64 only, so an x86_64
+# build targeting macOS 12 fails to link.
+MIN_MACOS="13.0"
 MODE="${1:-native}"
 
 case "$MODE" in
