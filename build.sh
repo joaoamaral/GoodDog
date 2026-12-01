@@ -12,7 +12,9 @@ cd "$(dirname "$0")"
 
 APP="GoodDog.app"
 NAME="GoodDog"
-MIN_MACOS="12.0"
+# 12.3+ avoids the Swift back-deployment libraries, which newer Command Line
+# Tools ship for arm64 only (an x86_64 build at 12.0 fails to link).
+MIN_MACOS="12.3"
 MODE="${1:-native}"
 
 case "$MODE" in
