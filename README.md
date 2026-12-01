@@ -7,6 +7,8 @@
 
 <h1 align="center">Good Dog (20-8-2)</h1>
 
+<p align="center"><em>In loving memory of Violeta and XV.</em> 🐾</p>
+
 <p align="center">
   <strong>Sit. Stand. Move. Good Dog.</strong><br>
   A lightweight, native macOS menu bar posture trainer built around the <strong>20-8-2 ergonomic rule</strong> so you can start using your sit/stand desk again. ૮₍ • ᴥ • ₎ა
@@ -52,8 +54,6 @@ cp -r GoodDog.app /Applications/
 `./build.sh` builds natively for your Mac. To target a specific architecture: `./build.sh intel`, `./build.sh arm`, or `./build.sh universal` (Apple Silicon + Intel).
 
 > The prebuilt `GoodDog.zip` on the Releases page is Apple Silicon (`arm64`) only. Intel Mac users should use Option 2.
-
-<p align="center"><em>In loving memory of Violeta and XV.</em> 🐾</p>
 
 ## License
 MIT
