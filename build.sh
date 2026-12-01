@@ -52,19 +52,21 @@ fi
 # Menu bar paw logo (loaded via Bundle.main at runtime)
 cp logo.svg "$APP/Contents/Resources/logo.svg"
 
-# App icon: render logo.svg to PNGs and pack into AppIcon.icns (best effort)
-ICON_LINE=""
+# App icon: use the committed AppIcon.icns; otherwise render logo.svg (best effort)
+ICON_LINE="    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>"
 ICONSET="$BUILD_DIR/AppIcon.iconset"
-if qlmanage -t -s 1024 -o "$BUILD_DIR" logo.svg >/dev/null 2>&1 && [ -f "$BUILD_DIR/logo.svg.png" ]; then
+if [ -f AppIcon.icns ]; then
+  cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+elif qlmanage -t -s 1024 -o "$BUILD_DIR" logo.svg >/dev/null 2>&1 && [ -f "$BUILD_DIR/logo.svg.png" ]; then
   mkdir -p "$ICONSET"
   for SIZE in 16 32 128 256 512; do
     sips -z $SIZE $SIZE "$BUILD_DIR/logo.svg.png" --out "$ICONSET/icon_${SIZE}x${SIZE}.png" >/dev/null
     sips -z $((SIZE*2)) $((SIZE*2)) "$BUILD_DIR/logo.svg.png" --out "$ICONSET/icon_${SIZE}x${SIZE}@2x.png" >/dev/null
   done
-  if iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns" 2>/dev/null; then
-    ICON_LINE="    <key>CFBundleIconFile</key>
-    <string>AppIcon</string>"
-  fi
+  iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns" 2>/dev/null || ICON_LINE=""
+else
+  ICON_LINE=""
 fi
 
 cat > "$APP/Contents/Info.plist" <<PLIST
