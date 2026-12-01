@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Sit. Stand. Move. Good Dog.</strong><br>
-  A lightweight, native macOS menu bar posture trainer built around the <strong>20-8-2 ergonomic rule</strong>.
+  A lightweight, native macOS menu bar posture trainer built around the <strong>20-8-2 ergonomic rule</strong> so you can start using your sit/stand desk again. ૮₍ • ᴥ • ₎ა
 </p>
 
 ---
