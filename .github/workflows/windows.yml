@@ -1,0 +1,40 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    paths: ["windows/**", ".github/workflows/windows.yml"]
+  pull_request:
+    paths: ["windows/**", ".github/workflows/windows.yml"]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build GoodDog.exe
+        shell: cmd
+        run: windows\build.cmd
+
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path windows/GoodDog.exe -DestinationPath GoodDog-Windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GoodDog-Windows
+          path: GoodDog-Windows.zip
+
+      - name: Attach to release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" GoodDog-Windows.zip --clobber --repo "${{ github.repository }}"
