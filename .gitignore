@@ -1,3 +1,4 @@
 GoodDog.app/
 *.zip
 .DS_Store
+windows/GoodDog.exe
