@@ -7,7 +7,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var timer: Timer?
     var overlayWindow: NSWindow?
     var overlayDismissWorkItem: DispatchWorkItem?
-    var wasPausedBeforeLock = false
+    var autoPaused = false      // paused by lock/sleep rather than by the user
+    var isScreenLocked = false
+    var isAsleep = false
     var faFont: NSFont?
     let synthesizer = AVSpeechSynthesizer()
     
@@ -156,21 +158,31 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         wsCenter.addObserver(self, selector: #selector(handleSystemWake), name: NSWorkspace.didWakeNotification, object: nil)
         
         let distCenter = DistributedNotificationCenter.default()
-        distCenter.addObserver(self, selector: #selector(handleSystemSleep), name: NSNotification.Name("com.apple.screenIsLocked"), object: nil)
-        distCenter.addObserver(self, selector: #selector(handleSystemWake), name: NSNotification.Name("com.apple.screenIsUnlocked"), object: nil)
+        distCenter.addObserver(self, selector: #selector(handleScreenLock), name: NSNotification.Name("com.apple.screenIsLocked"), object: nil)
+        distCenter.addObserver(self, selector: #selector(handleScreenUnlock), name: NSNotification.Name("com.apple.screenIsUnlocked"), object: nil)
     }
     
-    @objc func handleSystemSleep() {
-        wasPausedBeforeLock = isPaused
-        isPaused = true
+    // Auto-pause while the screen is locked or the Mac is asleep, and resume only
+    // once it is both unlocked and awake (unless the user paused it themselves).
+    @objc func handleSystemSleep() { isAsleep = true; autoPause() }
+    @objc func handleSystemWake() { isAsleep = false; autoResume() }
+    @objc func handleScreenLock() { isScreenLocked = true; autoPause() }
+    @objc func handleScreenUnlock() { isScreenLocked = false; autoResume() }
+    
+    func autoPause() {
+        if !isPaused {
+            isPaused = true
+            autoPaused = true
+        }
         updateTitle()
     }
     
-    @objc func handleSystemWake() {
-        if !wasPausedBeforeLock {
+    func autoResume() {
+        if autoPaused && !isScreenLocked && !isAsleep {
             isPaused = false
-            updateTitle()
+            autoPaused = false
         }
+        updateTitle()
     }
     
     func setupMenu() {
@@ -303,11 +315,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     @objc func skipPhase() { advancePhase() }
-    @objc func togglePause() { isPaused.toggle(); updateTitle() }
+    @objc func togglePause() { isPaused.toggle(); autoPaused = false; updateTitle() }
     @objc func resetCycle() {
         currentPhase = .sit
         secondsRemaining = currentPhase.duration
         isPaused = false
+        autoPaused = false
         updateTitle()
         showFlashOverlay(for: currentPhase)
     }
